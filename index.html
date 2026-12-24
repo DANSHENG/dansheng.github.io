@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旦生校园 App</title>
+<meta property="og:title" content="旦生校园 App">
+<meta property="og:description" content="复旦学生自己做的校园 App：课表、作业、饭卡、电费、空教室、校车、邮箱、树洞。">
+<meta property="og:url" content="https://dansheng.github.io/">
+<meta name="description" content="复旦学生自己做的校园 App。课表、作业、饭卡、电费、空教室、校车、邮箱、树洞，装这一个就够了。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E419C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="旦生 首页"><svg class="mark" viewBox="34 13 132 140" aria-hidden="true"><path class="up" d="M54 74 L54 46 C54 32.4 63.6 24 78 24 L122 24 C136.4 24 146 32.4 146 46 L146 74 L130 82 L116 68 L100 82 L84 68 L70 82 Z"/><path class="lo" d="M54 84 L70 92 L84 78 L100 92 L116 78 L130 92 L146 84 C146 118 128 142 100 142 C72 142 54 118 54 84 Z"/><ellipse class="ey" cx="82" cy="46" rx="7" ry="10"/><ellipse class="ey" cx="118" cy="46" rx="7" ry="10"/></svg>旦生</a>
+  <nav class="links" aria-label="页面导航"><a href="#day">校园</a><a href="#learn">课程</a><a href="#agent">Agent</a><a href="#more">邮箱和树洞</a><a href="#privacy">隐私</a></nav>
+  <a class="btn" href="#download">下载</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <h1><span>复旦的事，</span><span>装这一个就够了</span></h1>
+    <p class="lead">课表、作业、饭卡、电费、空教室、校车、邮箱、树洞，都在旦生里。用学号登录一次，大部分功能就能用；人在校外，它会自己走 WebVPN。</p>
+    <div class="btns"><a class="btn" href="#download">下载安卓版</a><a class="btn ghost" href="#day">看看一天怎么用</a></div>
+    <p class="note">复旦学生自己做的开源 App，和学校官方没有关系。</p>
+  </div>
+  <div class="show">
+    <div class="phone" aria-label="旦生 App 演示">
+      <div class="screen" id="screen"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="切换演示页面"></div>
+    </div>
+    <div class="pal"><div class="say" id="palSay" aria-live="polite"></div><div class="egghost" id="pal" role="img" aria-label="旦生吉祥物，可以点，也可以按住提起来"></div></div>
+  </div>
+  <p class="sample">演示里都是示例数据。点底部的标签换页，旦生可以按住提起来。</p>
+</div></section>
+
+<section class="band inv" id="day"><div class="wrap">
+  <div class="intro"><h2><span>从早八到熄灯，</span><span>它都用得上</span></h2><p class="lead">以前要开教务、Canvas、一卡通、校车好几个页面，还得一个个登录。现在打开首页就能看到。</p></div>
+  <ol class="day" id="dayList"></ol>
+  <p class="hint">时间和数字是示例。首页的小组件可以自己增减、排顺序。</p>
+</div></section>
+
+<section class="band" id="learn"><div class="wrap two">
+  <div class="shot"><img src="timetable.png" width="960" height="1928" alt="旦生课程页截图：第 10 周的周课表，下面是当天的课程和截止作业"></div>
+  <div>
+    <div class="intro"><h2><span>课表和作业，</span><span>终于在同一页</span></h2><p class="lead">点课表上的某一天，当天的课和要交的作业一起列出来。</p></div>
+    <dl class="list">
+      <div><dt>交作业</dt><dd>Canvas 的作业直接在手机上交，讨论也能发。</dd></div>
+      <div><dt>离线看课件</dt><dd>课程、公告、课件下载后，没网也能看。</dd></div>
+      <div><dt>搜全校课表</dt><dd>想蹭课，按课程搜时间和教室。</dd></div>
+      <div><dt>上课提醒</dt><dd>快上课了，提前告诉你去哪间教室。</dd></div>
+    </dl>
+    <p class="hint">图是 App 的真实截图，课程为示例。</p>
+  </div>
+</div></section>
+
+<section class="band inv" id="agent"><div class="wrap">
+  <div class="intro"><h2>Agent 页里住着一群蛋</h2><p class="lead">旦生管校园的事，智汇岛是学校的 DeepSeek，剩下的由你自己捏：挑性格、挑颜色、写人设。按住哪只就能把它提起来，放到你顺手的地方。</p></div>
+  <div class="yard" id="yard" aria-label="可以拖动的 bot"></div>
+  <div class="yardbar"><span id="yardNote">拖一拖，点一点。</span><button type="button" class="btn ghost" id="tidy">恢复默认位置</button></div>
+  <div class="ask">
+    <div class="chat" aria-label="示例对话">
+      <p class="me">这周有哪些作业要交？</p>
+      <p class="it">有两份：<b>程序设计</b>的实验三，周四 23:59 截止；<b>大学物理</b>的第五次作业，周日 23:59 截止。<small>来源：Canvas 作业 · 2 条记录</small></p>
+    </div>
+    <dl class="list">
+      <div><dt>答案有出处</dt><dd>它从你手机里存的校园数据找答案，并说明是哪条记录。</dd></div>
+      <div><dt>待你处理</dt><dd>快截止的作业、快没钱的饭卡和电费，自动排成一列。</dd></div>
+      <div><dt>自动化</dt><dd>定好时间，让它按时跑一遍你交代的事。</dd></div>
+      <div><dt>记忆</dt><dd>要记住什么，它先问你，你点头才存。</dd></div>
+    </dl>
+  </div>
+  <p class="hint">对话是示例。AI 默认关闭，也可以填自己的 OpenAI、Anthropic、Gemini 等 API。</p>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <div class="intro"><h2><span>邮箱、树洞和科研，</span><span>也不用另开网页</span></h2></div>
+  <div class="trio">
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="10" width="108" height="68" rx="12" class="f1"/><path d="M6 24 L60 54 L114 24 V22 A12 12 0 0 0 102 10 H18 A12 12 0 0 0 6 22 Z" class="f2"/><circle cx="106" cy="14" r="10" class="f3"/></svg><h3>邮箱</h3><p>收信、读信、存附件、发信都行。第一次用，会一步步教你设置复旦邮箱。</p></article>
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M20 6 H78 A14 14 0 0 1 92 20 V36 A14 14 0 0 1 78 50 H36 L20 62 V50 A14 14 0 0 1 6 36 V20 A14 14 0 0 1 20 6 Z" class="f1"/><path d="M52 34 H100 A14 14 0 0 1 114 48 V58 A14 14 0 0 1 100 72 V82 L86 72 H52 A14 14 0 0 1 38 58 V48 A14 14 0 0 1 52 34 Z" class="f2"/><circle cx="62" cy="53" r="4" class="f3"/><circle cx="76" cy="53" r="4" class="f3"/><circle cx="90" cy="53" r="4" class="f3"/></svg><h3>树洞</h3><p>看楼、发帖、回复、点赞，表情包齐全，还能查旦课。在校外也能正常看图。</p></article>
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M46 6 H74 V32 L100 70 A8 8 0 0 1 93 82 H27 A8 8 0 0 1 20 70 L46 32 Z" class="f1"/><path d="M36 54 Q48 46 60 54 T84 54 L98 74 A6 6 0 0 1 93 82 H27 A6 6 0 0 1 22 74 Z" class="f2"/><rect x="40" y="2" width="40" height="9" rx="4.5" class="f2"/><circle cx="54" cy="66" r="4" class="f3"/><circle cx="70" cy="70" r="3" class="f3"/></svg><h3>科研</h3><p>院系新闻和讲座、导师目录，本科生还有 FDUROP 项目，找课题组时翻一翻。</p></article>
+  </div>
+</div></section>
+
+<section class="band inv" id="privacy"><div class="wrap two">
+  <div class="intro"><h2><span>你的密码和数据，</span><span>只在你手机上</span></h2><p class="lead">旦生没有自己的服务器。App 直接连学校的系统，数据不经过我们。</p><div class="egghost guard" id="guard" aria-hidden="true"></div></div>
+  <dl class="list">
+    <div><dt>系统加密保存</dt><dd>账号密码用手机自带的加密存储，点「退出账号」就删除。</dd></div>
+    <div><dt>不频繁打扰</dt><dd>访问学校系统时控制频率，降低账号被风控的可能。</dd></div>
+    <div><dt>AI 由你决定</dt><dd>选好模型、发出消息，相关内容才会发给那个模型。</dd></div>
+    <div><dt>代码公开</dt><dd>以 GPL-3.0 许可证开源，已放出的代码在 GitHub 上能查。</dd></div>
+  </dl>
+</div></section>
+
+<section class="band get" id="download"><div class="wrap">
+  <div class="egghost" id="bye" role="img" aria-label="开心的旦生"></div>
+  <h2>三步装好旦生</h2>
+  <ol class="steps">
+    <li><b>下载</b><span>安装包公开后，下最新的 apk，选文件名里带 arm64 的那个。</span></li>
+    <li><b>安装</b><span>需要 Android 9 或更新的系统。</span></li>
+    <li><b>登录</b><span>点首页右上角「账号与卡包」，用学号和 UIS 密码登录。树洞和邮箱要分别登录。</span></li>
+  </ol>
+  <a class="btn" aria-disabled="true">安装包即将公开</a>
+  <p class="small">现在是测试版，学校系统改动时，个别功能可能暂时用不了。iPhone 版还没有做。</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top" aria-label="回到顶部"><svg class="mark" viewBox="34 13 132 140" aria-hidden="true"><path class="up" d="M54 74 L54 46 C54 32.4 63.6 24 78 24 L122 24 C136.4 24 146 32.4 146 46 L146 74 L130 82 L116 68 L100 82 L84 68 L70 82 Z"/><path class="lo" d="M54 84 L70 92 L84 78 L100 92 L116 78 L130 92 L146 84 C146 118 128 142 100 142 C72 142 54 118 54 84 Z"/><ellipse class="ey" cx="82" cy="46" rx="7" ry="10"/><ellipse class="ey" cx="118" cy="46" rx="7" ry="10"/></svg>旦生</a>
+  <small>学生个人项目，和复旦大学官方没有关系</small>
+  <nav aria-label="页脚链接"><a href="https://github.com/dansheng-org/dansheng">源代码</a><a href="https://github.com/dansheng-org/dansheng/issues">反馈问题</a></nav>
+</div></footer>
+
+<script src="dansheng.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
