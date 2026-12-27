@@ -10,11 +10,11 @@ const eggs=[['steady','旦生'],['steady','智汇岛'],['curious','小竹'],['ge
 const wk=[['b',1,1,2,'高等数学'],['m',2,2,2,'程序设计'],['r',3,3,2,'大学物理'],['b',4,1,2,'高等数学'],['m',5,4,2,'英语写作'],['r',2,5,1,'体育'],['b',4,5,2,'程序实验']];
 const cells=Array.from({length:30},(_,i)=>`<i style="grid-area:${2+Math.floor(i/5)}/${1+i%5}"></i>`).join('');
 const PAGES=[
-  ['首页','需要的都在这儿。',`<h3>首页<small>江湾校区</small></h3>
-<div class="pcard on"><small>下一节 · 09:55</small><b>程序设计</b><small>二教 204，还有 25 分钟</small></div>
+  ['首页','需要的都在这儿。',`<h3>首页<small>邯郸校区</small></h3>
+<div class="pcard on"><small>下一节 · 09:55</small><b>程序设计</b><small>H2115，还有 25 分钟</small></div>
 <div class="pair"><div class="pcard"><small>饭卡余额</small><b>¥86.40</b><small>昨天花了 ¥31.5</small></div><div class="pcard"><small>宿舍电费</small><b>12.6 度</b><small>快没电了</small></div></div>
-<div class="pcard"><small>食堂现在的人数</small><b class="s">一食堂 312 人</b><div class="bar"><i style="width:78%"></i></div><b class="s">二食堂 126 人</b><div class="bar"><i style="width:32%"></i></div></div>
-<div class="pair"><div class="pcard"><small>下一班校车</small><b>10:20</b><small>江湾到邯郸</small></div><div class="pcard"><small>空教室</small><b>14 间</b><small>二教，此刻</small></div></div>
+<div class="pcard"><small>食堂现在的人数</small><b class="s">南区食堂 312 人</b><div class="bar"><i style="width:78%"></i></div><b class="s">北区食堂 126 人</b><div class="bar"><i style="width:32%"></i></div></div>
+<div class="pair"><div class="pcard"><small>下一班校车</small><b>10:20</b><small>邯郸到江湾</small></div><div class="pcard"><small>空教室</small><b>14 间</b><small>第二教学楼</small></div></div>
 <div class="pcard"><small>教务处通知</small><b class="s">关于期末考试安排的通知</b></div>`],
   ['课程','周四有作业要交。',`<h3>课程<small>第 10 周</small></h3><div class="wk">${['一','二','三','四','五'].map(d=>`<span>${d}</span>`).join('')}${cells}${wk.map(([c,d,r,n,t])=>`<b class="${c}" style="grid-area:${r+1}/${d}/span ${n}">${t}</b>`).join('')}</div>
 <div class="pcard"><small>周四 23:59 截止</small><b class="s">程序设计 · 实验三</b></div><div class="pcard"><small>周日 23:59 截止</small><b class="s">大学物理 · 第五次作业</b></div>`],
@@ -39,6 +39,15 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+
 tabs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(tab+d+PAGES.length)%PAGES.length;show(i,true);tabs.children[i].focus()});
 show(0);
 
+/* the course page beside the list: rendered like the phone demo, not a screenshot */
+const learn=$('learnScreen');
+if(learn)learn.innerHTML=PAGES[1][2].split('<div class="pcard">')[0]+`<p class="lbl">今天 · 周二</p>
+<div class="pcard on"><small>第 3–4 节 · H2115</small><b class="s">程序设计</b></div>
+<div class="pcard"><small>第 6 节 · 正大体育馆</small><b class="s">体育</b></div>
+<p class="lbl">截止作业</p>
+<div class="pcard"><small>周四 23:59 截止</small><b class="s">程序设计 · 实验三</b></div>
+<div class="pcard"><small>周日 23:59 截止</small><b class="s">大学物理 · 第五次作业</b></div>`;
+
 /* 旦生 beside the phone: tap it, or lift it; it falls back to its spot */
 pal.hatch(300);
 pal.draggable({start(){$('palSay').textContent='哎，慢点慢点！'},end(){setTimeout(rest,1400)}});
@@ -51,12 +60,12 @@ addEventListener('pointermove',e=>{for(const r of [pal,guard]){const b=r.host.ge
 
 /* a day */
 $('dayList').innerHTML=[
-  ['07:40','早八去哪间教室','上课前提醒你，课表点开就是教室和老师。','高等数学 · 三教 108'],
-  ['10:10','赶校车','邯郸、江湾、枫林、张江之间的班次，直接看下一班。','下一班 10:20'],
-  ['11:45','哪个食堂不挤','食堂和图书馆现在有多少人，去之前先看一眼。','二食堂人少'],
-  ['14:00','找间空教室','哪些教室空着、有多少座位，按楼查。','二教空 14 间'],
-  ['17:30','通知别漏了','教务处、研究生院和各院系的通知都收在一起，附件直接下载。','3 条新通知'],
-  ['22:50','熄灯前看看电费','宿舍快没电了会提醒，饭卡花了多少也一起记着。','还剩 12.6 度']
+  ['07:40','上课提醒','上课前发送提醒，课表中显示教室和任课教师。','高等数学 · H3108'],
+  ['10:10','校车时刻','显示邯郸、江湾、枫林、张江各校区之间的班次及下一班发车时间。','下一班 10:20'],
+  ['11:45','食堂和图书馆人数','显示食堂和图书馆的实时人数。','北区食堂人少'],
+  ['14:00','空教室查询','按教学楼查询空闲教室及座位数。','第二教学楼空 14 间'],
+  ['17:30','通知汇总','汇总教务处、研究生院及各院系通知，附件可直接下载。','3 条新通知'],
+  ['22:50','电费和饭卡','宿舍电量不足时发送提醒，同时记录校园卡消费。','还剩 12.6 度']
 ].map(([t,h,p,s])=>`<li><time>${t}</time><h3>${h}</h3><p>${p}</p><strong>${s}</strong></li>`).join('');
 
 /* the yard: drag any bot, it stays where it is put. Positions are fractions of the yard */
