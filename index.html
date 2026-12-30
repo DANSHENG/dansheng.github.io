@@ -61,7 +61,7 @@
 </div></section>
 
 <section class="band inv" id="agent"><div class="wrap">
-  <div class="intro"><h2>Agent 页面</h2><p class="lead">Agent 页面包含多个对话助手：旦生基于本机校园数据回答问题，智汇岛接入学校部署的 DeepSeek，其余助手的性格、颜色和人设由用户自定义。各助手的位置可拖动调整。</p></div>
+  <div class="intro"><h2>Agent 页面</h2><p class="lead">Agent 页面包含多个对话助手：旦生基于本机校园数据回答问题，智汇岛接入学校部署的 DeepSeek，其余助手的性格、颜色和人设由用户自定义。配置模型后，助手可查询校园信息、读取课程资料和设置自动化；每类信息首次读取前需经用户同意。各助手的位置可拖动调整。</p></div>
   <div class="yard" id="yard" aria-label="可以拖动的 bot"></div>
   <div class="yardbar"><span id="yardNote">可拖动或点击各助手。</span><button type="button" class="btn ghost" id="tidy">恢复默认位置</button></div>
   <div class="ask">
@@ -82,9 +82,9 @@
 <section class="band" id="more"><div class="wrap">
   <div class="intro"><h2>邮箱、树洞和科研信息</h2></div>
   <div class="trio">
-    <article><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="10" width="108" height="68" rx="12" class="f1"/><path d="M6 24 L60 54 L114 24 V22 A12 12 0 0 0 102 10 H18 A12 12 0 0 0 6 22 Z" class="f2"/><circle cx="106" cy="14" r="10" class="f3"/></svg><h3>邮箱</h3><p>支持复旦邮箱的收信、阅读、附件保存和发信，首次使用时提供分步设置引导。</p></article>
-    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M20 6 H78 A14 14 0 0 1 92 20 V36 A14 14 0 0 1 78 50 H36 L20 62 V50 A14 14 0 0 1 6 36 V20 A14 14 0 0 1 20 6 Z" class="f1"/><path d="M52 34 H100 A14 14 0 0 1 114 48 V58 A14 14 0 0 1 100 72 V82 L86 72 H52 A14 14 0 0 1 38 58 V48 A14 14 0 0 1 52 34 Z" class="f2"/><circle cx="62" cy="53" r="4" class="f3"/><circle cx="76" cy="53" r="4" class="f3"/><circle cx="90" cy="53" r="4" class="f3"/></svg><h3>树洞</h3><p>支持浏览、发帖、回复和点赞，内置表情包，可查询旦课课评。校外网络下图片可正常加载。</p></article>
-    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M46 6 H74 V32 L100 70 A8 8 0 0 1 93 82 H27 A8 8 0 0 1 20 70 L46 32 Z" class="f1"/><path d="M36 54 Q48 46 60 54 T84 54 L98 74 A6 6 0 0 1 93 82 H27 A6 6 0 0 1 22 74 Z" class="f2"/><rect x="40" y="2" width="40" height="9" rx="4.5" class="f2"/><circle cx="54" cy="66" r="4" class="f3"/><circle cx="70" cy="70" r="3" class="f3"/></svg><h3>科研</h3><p>提供院系新闻、讲座信息和导师目录；本科生账号可查看 FDUROP 项目。</p></article>
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="6" y="10" width="108" height="68" rx="12" class="f1"/><path d="M6 24 L60 54 L114 24 V22 A12 12 0 0 0 102 10 H18 A12 12 0 0 0 6 22 Z" class="f2"/><circle cx="106" cy="14" r="10" class="f3"/></svg><h3>邮箱</h3><p>支持复旦邮箱的收信、阅读、附件保存和纯文本发信，首次使用时提供分步设置引导。</p></article>
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M20 6 H78 A14 14 0 0 1 92 20 V36 A14 14 0 0 1 78 50 H36 L20 62 V50 A14 14 0 0 1 6 36 V20 A14 14 0 0 1 20 6 Z" class="f1"/><path d="M52 34 H100 A14 14 0 0 1 114 48 V58 A14 14 0 0 1 100 72 V82 L86 72 H52 A14 14 0 0 1 38 58 V48 A14 14 0 0 1 52 34 Z" class="f2"/><circle cx="62" cy="53" r="4" class="f3"/><circle cx="76" cy="53" r="4" class="f3"/><circle cx="90" cy="53" r="4" class="f3"/></svg><h3>树洞</h3><p>支持浏览、发帖、回复、点赞和订阅帖子，记录上次阅读的楼层，可调用 AI 总结长帖，并可查询旦课课评。上传图片前移除拍摄地点和设备信息；校外网络下图片可正常加载。</p></article>
+    <article><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M46 6 H74 V32 L100 70 A8 8 0 0 1 93 82 H27 A8 8 0 0 1 20 70 L46 32 Z" class="f1"/><path d="M36 54 Q48 46 60 54 T84 54 L98 74 A6 6 0 0 1 93 82 H27 A6 6 0 0 1 22 74 Z" class="f2"/><rect x="40" y="2" width="40" height="9" rx="4.5" class="f2"/><circle cx="54" cy="66" r="4" class="f3"/><circle cx="70" cy="70" r="3" class="f3"/></svg><h3>科研</h3><p>可搜索各院系历年的科研动态和讲座、2024 年以来的复旦论文和导师目录；本科生账号可查看 FDUROP 项目。</p></article>
   </div>
 </div></section>
 
@@ -95,7 +95,7 @@
     <div><dt>请求频率限制</dt><dd>对学校系统的请求设有频率限制，以降低账号触发风控的概率。</dd></div>
     <div><dt>AI 数据发送</dt><dd>仅在用户选定模型并发送消息后，相关内容才会发送至该模型。</dd></div>
     <div><dt>隐私政策</dt><dd>数据的存储位置和发送对象详见<a href="privacy.html">隐私政策</a>。</dd></div>
-    <div><dt>代码公开</dt><dd>以 GPL-3.0 许可证开源，已公开的代码可在 GitHub 查看。</dd></div>
+    <div><dt>代码公开</dt><dd>源代码以 GPL-3.0-or-later 许可证在 GitHub 公开。</dd></div>
   </dl>
 </div></section>
 
@@ -103,12 +103,12 @@
   <div class="egghost" id="bye" role="img" aria-label="开心的旦生"></div>
   <h2>安装步骤</h2>
   <ol class="steps">
-    <li><b>下载</b><span>安装包公开后，下载最新版本中文件名含 arm64 的 apk。</span></li>
+    <li><b>下载</b><span>安装包公开后，下载最新版本中文件名含 arm64 的 apk。此前可按源代码仓库中的贡献指南自行编译。</span></li>
     <li><b>安装</b><span>系统要求 Android 9 及以上。</span></li>
     <li><b>登录</b><span>在首页右上角「账号与卡包」中使用学号和 UIS 密码登录。树洞和邮箱需单独登录。</span></li>
   </ol>
   <a class="btn" aria-disabled="true">安装包即将公开</a>
-  <p class="small">当前为测试版。学校系统调整时，个别功能可能暂时不可用。目前仅提供 Android 版本。</p>
+  <p class="small">当前为测试版。学校系统调整时，个别功能可能暂时不可用。目前仅 Android 版本可安装，iPhone 版和 Windows 版正在开发。</p>
 </div></section>
 </main>
 
